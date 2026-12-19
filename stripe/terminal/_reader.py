@@ -861,7 +861,7 @@ class Reader(
         class RefundPayment(StripeObject):
             class RefundPaymentConfig(StripeObject):
                 class GiftCard(StripeObject):
-                    brand: Union[Literal["svs"], str]
+                    brand: Union[Literal["fiserv_valuelink", "svs"], str]
                     """
                     The brand of the destination gift card collected on the reader.
                     """

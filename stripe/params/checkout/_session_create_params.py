@@ -320,6 +320,9 @@ class SessionCreateParams(RequestOptions):
     invoice_creation: NotRequired["SessionCreateParamsInvoiceCreation"]
     """
     Generate a post-purchase Invoice for one-time payments.
+
+    You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+    For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
     """
     items: NotRequired[List["SessionCreateParamsItem"]]
     """

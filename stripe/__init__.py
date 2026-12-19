@@ -553,6 +553,7 @@ if TYPE_CHECKING:
     from stripe._pricing_experiment_service import (
         PricingExperimentService as PricingExperimentService,
     )
+    from stripe._pricing_group import PricingGroup as PricingGroup
     from stripe._privacy_service import PrivacyService as PrivacyService
     from stripe._product import Product as Product
     from stripe._product_catalog_service import (
@@ -1056,6 +1057,7 @@ _import_map = {
         False,
     ),
     "PricingExperimentService": ("stripe._pricing_experiment_service", False),
+    "PricingGroup": ("stripe._pricing_group", False),
     "PrivacyService": ("stripe._privacy_service", False),
     "Product": ("stripe._product", False),
     "ProductCatalogService": ("stripe._product_catalog_service", False),
