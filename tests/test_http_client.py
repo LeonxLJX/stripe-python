@@ -306,6 +306,30 @@ class TestRetryConditionsDefaultHttpClient:
             is False
         )
 
+    def test_should_retry_on_canonical_case_header(self, mocker):
+        client = _http_client.new_default_http_client()
+
+        # Custom HTTPClients may return a plain dict with canonical header
+        # names; the header should be honoured in that case too.
+        assert (
+            client._should_retry(
+                (None, 500, {"Stripe-Should-Retry": "false"}),
+                None,
+                0,
+                max_network_retries=1,
+            )
+            is False
+        )
+        assert (
+            client._should_retry(
+                (None, 400, {"Stripe-Should-Retry": "true"}),
+                None,
+                0,
+                max_network_retries=1,
+            )
+            is True
+        )
+
     def test_should_retry_on_num_retries(self, mocker):
         client = _http_client.new_default_http_client()
         max_test_retries = 10

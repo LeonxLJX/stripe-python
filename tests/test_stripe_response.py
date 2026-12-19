@@ -31,6 +31,12 @@ class ResponseTestBase(object):
     def test_headers(self, mock_response, mock_headers):
         assert mock_response.headers == mock_headers
 
+    def test_idempotency_key_and_request_id_with_canonical_case_headers(self):
+        headers = {"Idempotency-Key": "123456", "Request-Id": "req_123456"}
+        response = StripeResponseBase(200, headers)
+        assert response.idempotency_key == "123456"
+        assert response.request_id == "req_123456"
+
 
 class TestStripeResponse(ResponseTestBase):
     def test_body(self, mock_response, mock_body):
